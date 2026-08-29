@@ -1,0 +1,87 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* ---------------------------------------------------------
+   Design tokens — editorial / academic-dossier direction
+   Palette: warm off-white, near-black ink, deep navy, muted gold
+--------------------------------------------------------- */
+:root {
+  --color-paper: #f7f5f0;       /* base background */
+  --color-paper-alt: #f2efe6;   /* alternate section background */
+  --color-ink: #1c1b19;         /* primary text, warm near-black */
+  --color-ink-soft: #55524b;    /* secondary text */
+  --color-navy: #1b2a4a;        /* primary accent — deep navy */
+  --color-navy-soft: #33456b;   /* navy for hover/lighter use */
+  --color-gold: #8a6d3b;        /* secondary accent — muted ochre/gold */
+  --color-hairline: #b8b2a5;    /* dividers, borders */
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
+
+  --radius: 0.25rem;
+}
+
+@theme inline {
+  --color-paper: var(--color-paper);
+  --color-paper-alt: var(--color-paper-alt);
+  --color-ink: var(--color-ink);
+  --color-ink-soft: var(--color-ink-soft);
+  --color-navy: var(--color-navy);
+  --color-navy-soft: var(--color-navy-soft);
+  --color-gold: var(--color-gold);
+  --color-hairline: var(--color-hairline);
+
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  --radius-sm: calc(var(--radius) - 2px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 4px);
+}
+
+* {
+  border-color: var(--color-hairline);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus — accessibility floor, not decoration */
+:focus-visible {
+  outline: 2px solid var(--color-navy);
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Utility: the recurring section hairline rule */
+.rule {
+  border-top: 1px solid var(--color-hairline);
+}
+
+/* Utility: mono label style used for dates, tags, index numbers */
+.label-mono {
+  font-family: var(--font-mono), monospace;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}
