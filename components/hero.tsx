@@ -4,8 +4,9 @@ import { profile } from "@/lib/content";
 export function Hero() {
   return (
     <section className="px-6 pt-24 pb-16 sm:px-12 sm:pt-32 sm:pb-24 lg:pl-40 lg:pr-24">
-      <div className="flex flex-col-reverse gap-10 lg:flex-row lg:items-start lg:justify-between">
-        <div className="flex-1">
+      <div className="grid gap-12 lg:grid-cols-[1fr_minmax(280px,_400px)] lg:gap-16 xl:gap-24 items-center">
+        {/* Left Column: All Text */}
+        <div>
           <p className="label-mono mb-6">
             {profile.location} · Available for internships
           </p>
@@ -17,29 +18,28 @@ export function Hero() {
           <p className="font-display italic text-xl text-navy mt-4 sm:text-2xl">
             {profile.role}
           </p>
-        </div>
 
-      <div className="rule mt-10 max-w-xl pt-8">
-        <p className="text-base leading-relaxed text-ink-soft sm:text-lg max-w-md">
-          {profile.intro}
-        </p>
-      </div>
+          <div className="rule mt-10 pt-8">
+            <p className="text-base leading-relaxed text-ink-soft sm:text-lg max-w-md">
+              {profile.intro}
+            </p>
+          </div>
 
-      <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 label-mono">
-        <a
-          href={`mailto:${profile.email}`}
-          className="underline decoration-hairline underline-offset-4 hover:text-navy hover:decoration-navy transition-colors"
-        >
-          {profile.email}
-        </a>
-        <a
-          href={profile.linkedin}
-          target="_blank"
-          rel="noreferrer"
-          className="underline decoration-hairline underline-offset-4 hover:text-navy hover:decoration-navy transition-colors"
-        >
-          LinkedIn
-        </a>
+          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 label-mono">
+            <a
+              href={`mailto:${profile.email}`}
+              className="underline decoration-hairline underline-offset-4 hover:text-navy hover:decoration-navy transition-colors"
+            >
+              {profile.email}
+            </a>
+            <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="underline decoration-hairline underline-offset-4 hover:text-navy hover:decoration-navy transition-colors"
+            >
+              LinkedIn
+            </a>
             <a
               href={profile.resume}
               target="_blank"
@@ -49,6 +49,7 @@ export function Hero() {
               Résumé ↗
             </a>
           </div>
+        </div>
 
         {/* Right Column: Large Portrait with Decorative Border */}
         <div className="relative group">

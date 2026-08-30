@@ -6,7 +6,7 @@ export const profile = {
   linkedin:
     "https://www.linkedin.com/in/muhammad-nabil-putra-monti-892947290/",
   resume:
-    "https://drive.google.com/file/d/1FLZvxuSHuGXsmNukeakKyo5GOSmdctpI/view?usp=sharing",
+    "https://drive.google.com/file/d/1ZH01NXzBD_CrtPP7etaoyJH_tLKSLnKG/view?usp=drive_link",
   intro:
     "Informatics student building production systems, not just demos — from an internal helpdesk platform used by Bank NTT to ruangjuang.id, an exam-prep platform serving 1,000+ active users.",
 };
